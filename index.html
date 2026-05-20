@@ -1,13 +1,270 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projet Git</title>
+    <title>Ma Boutique en Ligne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Bonjour tous le monde</h1>
-    <nav>Menu</nav>
-    <p>Je veux vraiment maitriser git et github dans quelque jour</p>
-    <li>Preferer de faire beaucoup de chose</li>
+    
+    <!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">MAISON <span>ÉCLAT</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Boutique</a></li>
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛍 Panier <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Collection Printemps 2025</div>
+    <h1>L'élégance<br>à l'état <em>pur.</em></h1>
+    <p class="hero-desc">Découvrez notre sélection de pièces soigneusement choisies pour sublimer votre quotidien. Qualité exceptionnelle, design intemporel.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Découvrir</a>
+      <a href="#categories" class="btn-ghost">Nos Collections</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-product-display">
+      <div class="product-circle">
+        <div class="product-circle-inner">✦</div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-num">500+</span>
+      <span class="badge-txt">Références</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header reveal">
+    <div class="section-tag">Explorer</div>
+    <h2 class="section-title">Nos Collections</h2>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-card" onclick="filterProducts('Maison')">
+      <div class="cat-bg">🏺</div>
+      <div class="cat-info">
+        <span class="cat-name">Maison</span>
+        <span class="cat-count">48 articles</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Mode')">
+      <div class="cat-bg">👜</div>
+      <div class="cat-info">
+        <span class="cat-name">Mode</span>
+        <span class="cat-count">124 articles</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Beauté')">
+      <div class="cat-bg">🌸</div>
+      <div class="cat-info">
+        <span class="cat-name">Beauté</span>
+        <span class="cat-count">67 articles</span>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Bijoux')">
+      <div class="cat-bg">💎</div>
+      <div class="cat-info">
+        <span class="cat-name">Bijoux</span>
+        <span class="cat-count">35 articles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUITS -->
+<section class="products" id="products">
+  <div class="section-header reveal">
+    <div class="section-tag">Boutique</div>
+    <h2 class="section-title">Pièces Sélectionnées</h2>
+  </div>
+
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterProducts('Tout', this)">Tout</button>
+    <button class="filter-btn" onclick="filterProducts('Maison', this)">Maison</button>
+    <button class="filter-btn" onclick="filterProducts('Mode', this)">Mode</button>
+    <button class="filter-btn" onclick="filterProducts('Beauté', this)">Beauté</button>
+    <button class="filter-btn" onclick="filterProducts('Bijoux', this)">Bijoux</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner" id="about">
+  <div class="banner-text reveal">
+    <div class="section-tag" style="color: var(--gold-light)">Notre Engagement</div>
+    <h2>Qualité <em>artisanale</em>,<br>livraison mondiale.</h2>
+    <p>Chaque pièce est sélectionnée avec soin pour garantir une excellence sans compromis. Nous travaillons avec des artisans passionnés du monde entier.</p>
+    <a href="#products" class="btn-primary">Voir la boutique</a>
+  </div>
+  <div class="banner-stats reveal">
+    <div class="stat-item">
+      <span class="stat-num">12k+</span>
+      <span class="stat-label">Clients satisfaits</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">98%</span>
+      <span class="stat-label">Avis positifs</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">48h</span>
+      <span class="stat-label">Délai livraison</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">30j</span>
+      <span class="stat-label">Retour gratuit</span>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag">Ils nous font confiance</div>
+    <h2 class="section-title">Avis Clients</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« Une boutique d'exception. Chaque commande est emballée avec un soin remarquable. Je recommande vivement à tous mes proches. »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SC</div>
+        <div>
+          <div class="testi-name">Sophie Chambas</div>
+          <div class="testi-loc">Paris, France</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« La qualité des produits est incomparable. J'ai commandé un vase en céramique et il est absolument sublime. Livraison rapide. »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MK</div>
+        <div>
+          <div class="testi-name">Marie Koné</div>
+          <div class="testi-loc">Lyon, France</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">« Service client irréprochable. J'ai eu un souci avec ma commande et l'équipe l'a résolu en quelques heures. Bravo ! »</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AB</div>
+        <div>
+          <div class="testi-name">Aminata Balde</div>
+          <div class="testi-loc">Dakar, Sénégal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Restez informé</div>
+    <h2>Rejoignez notre communauté</h2>
+    <p>Recevez en avant-première nos nouvelles collections et offres exclusives.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Votre adresse e-mail" required id="emailInput">
+      <button type="submit">S'inscrire</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="brand-name">MAISON <span>ÉCLAT</span></span>
+      <p>Une boutique dédiée à l'élégance du quotidien. Des pièces choisies avec soin pour vous offrir le meilleur de l'artisanat.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#hero">Accueil</a></li>
+        <li><a href="#categories">Collections</a></li>
+        <li><a href="#products">Boutique</a></li>
+        <li><a href="#about">À Propos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Service</h4>
+      <ul>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Retours</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <ul>
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">CGV</a></li>
+        <li><a href="#">Confidentialité</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Maison Éclat — Tous droits réservés</span>
+    <div class="social-links">
+      <div class="social-link">f</div>
+      <div class="social-link">in</div>
+      <div class="social-link">ig</div>
+      <div class="social-link">✕</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Mon Panier</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍</div>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cartTotal">0 €</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Passer la commande →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+    <script src="scripts.js"></script>
 </body>
 </html>
+
